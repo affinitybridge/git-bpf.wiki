@@ -86,20 +86,19 @@ After merging, QA testing (automated and/or manual) will determine whether featu
 Prepare a release
 -----------------
 
-    // Grab the sprint cycle tags
+    // Grab any sprint cycle tags you may not have and confirm your QA branch is up-to-date.
     (…)$ git fetch --tags
-
     (…)$ git checkout QA
     (QA)$ git pull origin QA
 
     // If we want to exclude a feature from the release.
-    (QA)$ git recreate_branch --exclude f-1_short_desc f-2_short_desc
+    (QA)$ git recreate_branch --exclude f-1_short_desc
 
     // Release cycle 1 work
     (QA)$ git checkout master
     (master)$ git merge QA
    
-    // This is where updating any VERSION.txt would take place.
+    // This is where updating any VERSION.txt would take place, make sure to commit it.
 
     // Create a tag on our production ready code.
     (master)$ git tag -a 0.0.1 -m 'first release!'
@@ -108,6 +107,8 @@ Prepare a release
     (master)$ git push origin master --tags
 
     // Checkout that tag on sites we need to deploy to.
+
+After we successfully deploy we need to prepare the new sprint cycle.
 
 Start a new sprint cycle
 ------------------------
