@@ -92,7 +92,7 @@ The purpose of this is:
 
 _Ideally this process will be simplified with a script. The syntax could look like this:_
 
-    (QA)$ git recreate_branch [--exclude <feature_failed_testing> …]
+    (QA)$ git recreate-branch [--exclude <feature_failed_testing> …]
 
 With a stable QA branch, the developer can now merge their feature. Unresolved conflicts are less likely to occur due to frequent merges with the integration branch (develop) during the feature's development. Any that do occur need to be resolved by the developer.
 
