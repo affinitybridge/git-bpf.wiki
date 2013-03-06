@@ -28,6 +28,8 @@ Developer 1 works on a new feature
     $ git fetch --tags
     // Create feature branch
     $ git checkout -b f-1_short_desc sp-1
+    // Push feature branch to origin
+    $ git push origin f-1_short_desc
     … do some work
     $ git add .
     $ git commit -m 'Some stuff'
@@ -46,6 +48,8 @@ Developer 2 works on a new feature
     $ git fetch --tags
     // Create feature branch
     $ git checkout -b f-2_short_desc sp-1
+    // Push feature branch to origin
+    $ git push origin f-2_short_desc
     … do some work
     $ git add .
     $ git commit -m 'Some stuff'
