@@ -27,7 +27,7 @@ Developer 1 works on a new feature
     // Grab the sprint cycle tags
     $ git fetch --tags
     // Create feature branch
-    $ git checkout f-1_short_desc sp-1
+    $ git checkout -b f-1_short_desc sp-1
     … do some work
     $ git add .
     $ git commit -m 'Some stuff'
@@ -45,7 +45,7 @@ Developer 2 works on a new feature
     // Grab the sprint cycle tags
     $ git fetch --tags
     // Create feature branch
-    $ git checkout f-2_short_desc sp-1
+    $ git checkout -b f-2_short_desc sp-1
     … do some work
     $ git add .
     $ git commit -m 'Some stuff'
