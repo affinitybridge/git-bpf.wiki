@@ -83,24 +83,34 @@ With a stable QA branch, the developer can now merge their feature. Unresolved c
 
 After merging, QA testing (automated and/or manual) will determine whether feature is complete. If it fails, the next developer to recreate QA will ensure it's excluded from the branch.
 
-QA gets ready for a release near the end of the release cycle
--------------------------------------------------------------
+Prepare a release
+-----------------
 
     // Grab the sprint cycle tags
     (…)$ git fetch --tags
+
     (…)$ git checkout QA
     (QA)$ git pull origin QA
-    // QA decides this next release shouldn't include Feature 1 or Feature 2
+
+    // If we want to exclude a feature from the release.
     (QA)$ git recreate_branch --exclude f-1_short_desc f-2_short_desc
+
     // Release cycle 1 work
     (QA)$ git checkout master
     (master)$ git merge QA
-    (master)$ git tag -a v0.0.1 -m 'first release!'
-    (master)$ git push origin master
-    (master)$ git push --tags
+   
+    // This is where updating any VERSION.txt would take place.
+
+    // Create a tag on our production ready code.
+    (master)$ git tag -a 0.0.1 -m 'first release!'
+
+    // Push the updates to master and the tag.
+    (master)$ git push origin master --tags
+
+    // Checkout that tag on sites we need to deploy to.
 
 Start a new sprint cycle
----------------------------
+------------------------
 
     // Create new sprint cycle tag
     $ git checkout master
