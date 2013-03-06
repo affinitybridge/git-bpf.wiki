@@ -20,7 +20,7 @@ Start the first development cycle
     $ git checkout -b QA sp-1
     $ git push origin QA
 
-Developer 1 works on a new feature
+Starting a new feature
 ----------------------------------
     // Grab the integration branch for the first time
     $ git checkout -b develop origin/develop
@@ -28,8 +28,6 @@ Developer 1 works on a new feature
     $ git fetch --tags
     // Create feature branch
     $ git checkout -b f-1_short_desc sp-1
-    // Push feature branch to origin
-    $ git push origin f-1_short_desc
     … do some work
     $ git add .
     $ git commit -m 'Some stuff'
@@ -40,32 +38,7 @@ Developer 1 works on a new feature
     $ git merge f-1_short_desc
     // If everything went smoothly
     $ git push origin develop
-    … do more work and continue till feature is done
-
-Developer 2 works on a new feature
-----------------------------------
-    // Grab the integration branch for the first time
-    $ git checkout -b develop origin/develop
-    // Grab the sprint cycle tags
-    $ git fetch --tags
-    // Create feature branch
-    $ git checkout -b f-2_short_desc sp-1
-    // Push feature branch to origin
-    $ git push origin f-2_short_desc
-    … do some work
-    $ git add .
-    $ git commit -m 'Some stuff'
-    // Push feature branch to origin
-    $ git push origin f-2_short_desc
-    // Integrate
-    $ git checkout develop
-    $ git merge f-2_short_desc
-    // If everything went smoothly
-    $ git push origin develop
-    // May not be able to push, in which case…
-    $ git pull origin develop
-    // Might need to fix conflicts, when done… 
-    $ git push origin develop
+    $ git checkout f-1_short_desc
     … do more work and continue till feature is done
     
 TravisCI always checks integration branch
