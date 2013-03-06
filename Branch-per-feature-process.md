@@ -33,6 +33,8 @@ Developer 1 works on a new feature
     … do some work
     $ git add .
     $ git commit -m 'Some stuff'
+    // Push feature branch to origin
+    $ git push origin f-1_short_desc
     // Integrate
     $ git checkout develop
     $ git merge f-1_short_desc
@@ -53,6 +55,8 @@ Developer 2 works on a new feature
     … do some work
     $ git add .
     $ git commit -m 'Some stuff'
+    // Push feature branch to origin
+    $ git push origin f-2_short_desc
     // Integrate
     $ git checkout develop
     $ git merge f-2_short_desc
