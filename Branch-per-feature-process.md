@@ -99,27 +99,24 @@ QA gets ready for a release near the end of the release cycle
     (master)$ git push origin master
     (master)$ git push --tags
 
-Start the next sprint cycle
+Start a new sprint cycle
 ---------------------------
 
     // Create new sprint cycle tag
     $ git checkout master
     $ git pull origin master
     $ git tag -a sp-2 -m 'Start of sprint cycle 2'
-    // Delete integration branch
-    $ git branch -D develop
-    // Delete remote integration branch
-    $ git push origin :develop
-    // Create new integration branch
-    $ git checkout -b develop sp-2
-    $ git push origin develop
-    // Delete QA branch
-    $ git branch -D QA
-    // Delete remote QA branch
-    $ git push origin :QA
-    // Create new QA branch
-    $ git checkout -b QA sp-2
-    $ git push origin QA
+    // tag sp-2 is ready for deployment!
+
+    // Make the integration branch base off of the newest tag.
+    $ git checkout develop
+    $ git reset --hard sp-2
+    $ git push origin develop --force
+
+    // Everything QA'd has been released so we update the QA branch too.
+    $ git checkout QA
+    $ git reset --hard sp-2
+    $ git push origin QA --force
 
 Unreleased features are rebased onto sprint cycle tags
 ------------------------------------------------------
