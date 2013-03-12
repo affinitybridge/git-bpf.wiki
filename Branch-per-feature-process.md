@@ -1,10 +1,10 @@
     
-TravisCI always checks integration branch
+Theory: The integration branch <span id="wiki-theory-integration-branch" />
 -----------------------------------------
 Any time there is a push to the integration branch, Travis will run it's tests and send report (via email, or chat notification). If the build breaks the team figures out what is wrong and fixes it.
 
 
-Theory: A "running" QA branch
+Theory: A "running" QA branch<span id="wiki-theory-qa-branch" />
 ---------------------
 During a sprint cycle a QA branch should exist. Its purpose is to collect all completed features that are flagged for inclusion in the next release.
 
@@ -44,7 +44,7 @@ With a stable QA branch, the developer can now merge their feature. Unresolved c
 After merging, QA testing (automated and/or manual) will determine whether feature is complete. If it fails, the next developer to recreate QA will ensure it's excluded from the branch.
 
 
-<a id="wiki-start-new-project">Start a new project</a>
+Start a new project<span id="wiki-start-new-project" />
 -------------------
     $ git init
     (master)$ git add [<filepattern>…]
@@ -53,7 +53,7 @@ After merging, QA testing (automated and/or manual) will determine whether featu
     (…)$ git push origin master
 
 
-<a id="wiki-start-develop-cycle">Start a development cycle</a>
+Start a development cycle<a id="wiki-start-develop-cycle"></a>
 ---------------------------------
     // Make sure your local repo has a snapshot of the latest remote state.
     (…)$ git fetch origin --tags
@@ -68,7 +68,7 @@ After merging, QA testing (automated and/or manual) will determine whether featu
     (…)$ git checkout -b QA master
     (QA)$ git push origin QA --force
 
-<a id="wiki-start-new-feature">Starting a new feature</a>
+Starting a new feature<span id="wiki-start-new-feature" />
 ----------------------------------
     // Make sure your local repo has a snapshot of the latest remote state.
     (…)$ git fetch origin --tags
@@ -96,7 +96,7 @@ After merging, QA testing (automated and/or manual) will determine whether featu
     … do more work and repeat steps until the feature is complete
 
 
-<a id="wiki-prepare-release">Prepare a release</a>
+Prepare a release<span id="wiki-prepare-release" />
 -----------------
 
     // Make sure your local repo has a snapshot of the latest remote state.
