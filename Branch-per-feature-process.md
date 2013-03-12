@@ -176,6 +176,18 @@ Each feature branch then needs to be rebased onto the latest release:
     (F.B.)$ git push origin f-<ticket_num>_<short_description> --force
     … continue development
 
+
+# Links
+ - [Branch-per-Feature - The Dymitruk Model]
+ - [Branch-per-feature G+ discussion]
+ - [A pragmatic guide to the Branch Per Feature git branching strategy]
+ - [Travis CI]
+ - [Rerere your boat][git-rerere]
+
+
+[Branch-per-Feature - The Dymitruk Model]: http://dymitruk.com/blog/2012/02/05/branch-per-feature/
+[Branch-per-feature G+ discussion]: https://plus.google.com/109096274754593704906/posts/R4qkeyRadLR
+[A pragmatic guide to the Branch Per Feature git branching strategy]: https://www.acquia.com/blog/pragmatic-guide-branch-feature-git-branching-strategy
 [git-rerere]: http://git-scm.com/2010/03/08/rerere.html
 [Travis CI]: https://travis-ci.org/
 [Affinity Bridge BPF Git Scripts]: https://github.com/affinitybridge/git-scripts.git
