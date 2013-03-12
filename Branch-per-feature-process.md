@@ -30,7 +30,7 @@ Purpose:
  - The new QA branch contains only completed features that have passed QA testing.
  - The features get merged in the order they were previously merged which ensures that any pre-recorded conflict resolutions are applied.
 
-**This process has been automated with the [Affinity Bridge BPF Git Scripts](https://github.com/affinitybridge/git-scripts.git)_**
+**This process has been automated with the [Affinity Bridge BPF Git Scripts](https://github.com/affinitybridge/git-scripts.git)**
 
 Example usage:
     (…)$ git recreate-branch QA [--exclude <f-<ticket_number>_<feature_which_failed_testing> …]
