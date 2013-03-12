@@ -124,7 +124,7 @@ After merging, QA testing (automated and/or manual) will determine whether featu
 
     // Checkout that tag on sites we need to deploy to.
 
-After we successfully deploy we need to prepare the new sprint's development cycle (See: ["Start a development cycle"](#start-development-cycle).
+After we successfully deploy we need to prepare the new sprint's development cycle (See: ["Start a development cycle"](#start-develop-cycle).
 
 
 Unreleased features are rebased onto master or latest release
