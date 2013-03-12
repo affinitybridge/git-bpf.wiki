@@ -1,5 +1,9 @@
 # Theory
 
+<span id="wiki-feature-branch" />
+## Feature branches
+Development work is done exclusively on individual 'feature' branches. Typically there is only one developer at a time working on any particular feature. Breaking development work into individual features contained within their own branches makes it very easy to make stable releases regularly.
+
 <span id="wiki-integration-branch" />
 ## The integration branch
 The integration branch exists as a sandbox for ensuring parallel development on features integrates cleanly.
@@ -154,6 +158,7 @@ Each feature branch then needs to be rebased onto the latest release:
 [Travis CI]: https://travis-ci.org/
 [Affinity Bridge BPF Git Scripts]: https://github.com/affinitybridge/git-scripts.git
 
+["Feature branches"]: #feature-branch
 ["The integration branch"]: #integration-branch
 ["A "running" QA branch"]: #qa-branch
 ["Start a new project"]: #start-new-project
