@@ -1,13 +1,12 @@
-    
-<span id="wiki-theory-integration-branch" />
-Theory: The integration branch
------------------------------------------
+# Theory
+
+<span id="wiki-integration-branch" />
+## The integration branch
 Any time there is a push to the integration branch, Travis will run it's tests and send report (via email, or chat notification). If the build breaks the team figures out what is wrong and fixes it.
 
 
-<span id="wiki-theory-qa-branch" />
-Theory: A "running" QA branch
----------------------
+<span id="wiki-qa-branch" />
+## A "running" QA branch
 During a sprint cycle a QA branch should exist. Its purpose is to collect all completed features that are flagged for inclusion in the next release.
 
 At the beginning of a sprint, the QA branch should be created off the latest release:
@@ -47,9 +46,10 @@ With a stable QA branch, the developer can now merge their feature. Unresolved c
 After merging, QA testing (automated and/or manual) will determine whether feature is complete. If it fails, the next developer to recreate QA will ensure it's excluded from the branch.
 
 
+# Implementation steps
+
 <span id="wiki-start-new-project" />
-Start a new project
--------------------
+## Start a new project
     $ git init
     (master)$ git add [<filepattern>…]
     (…)$ git commit -m 'First commit'
@@ -58,8 +58,7 @@ Start a new project
 
 
 <span id="wiki-start-develop-cycle" />
-Start a development cycle
----------------------------------
+## Start a development cycle
     // Make sure your local repo has a snapshot of the latest remote state.
     (…)$ git fetch origin --tags
     (…)$ git checkout master
@@ -75,8 +74,7 @@ Start a development cycle
 
 
 <span id="wiki-start-new-feature" />
-Starting a new feature
-----------------------------------
+## Starting a new feature
     // Make sure your local repo has a snapshot of the latest remote state.
     (…)$ git fetch origin --tags
     // Create feature branch from master or last release (they should be the same).
@@ -104,9 +102,7 @@ Starting a new feature
 
 
 <span id="wiki-prepare-release" />
-Prepare a release
------------------
-
+## Prepare a release
     // Make sure your local repo has a snapshot of the latest remote state.
     (…)$ git fetch origin --tags
     (…)$ git checkout QA
@@ -135,8 +131,8 @@ Prepare a release
 After we successfully deploy we need to prepare the new sprint's development cycle (See: ["Start a development cycle"](#start-develop-cycle)).
 
 
-Unreleased features are rebased onto master or latest release
--------------------------------------------------------------
+<span id="wiki-rebase-unreleased-features" />
+## Rebase unreleased features
 Existing feature branches that didn't make the release can be seen with:
 
     (…)$ git branch --no-merged <latest_release_tag|master>
