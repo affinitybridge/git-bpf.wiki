@@ -2,7 +2,13 @@
 
 <span id="wiki-integration-branch" />
 ## The integration branch
-Any time there is a push to the integration branch, Travis will run it's tests and send report (via email, or chat notification). If the build breaks the team figures out what is wrong and fixes it.
+The integration branch exists as a sandbox for ensuring parallel development on features integrates cleanly.
+
+Developers should frequently (every couple of commits) pull the latest version of the integration branch, merge in their in-progress feature branch and push it back to the remote. This makes it easy to catch nasty conflicts between features before they become too unwieldy. Also, with the help of [git-rerere] resolutions of these conflicts are recorded and can then be shared with the team.
+
+_The integration branch is never deployed or merged into any other branches._
+
+A continuous integration service such as [Travis CI](https://travis-ci.org/) can be hooked up to track the integration branch. Whenever code is pushed Travis CI will run the project's automated tests and send a report (via email, or chat notification). This gives the team early notification of unexpected breakage that occurred as a result of their changes.
 
 
 <span id="wiki-qa-branch" />
@@ -143,3 +149,5 @@ Each feature branch then needs to be rebased onto the latest release:
     (F.B.)$ git rebase <last_release_tag|master>
     (F.B.)$ git push origin f-<ticket_num>_<short_description> --force
     … continue development
+
+[git-rerere]: http://git-scm.com/2010/03/08/rerere.html
