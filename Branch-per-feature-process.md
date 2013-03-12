@@ -2,7 +2,9 @@
 
 <span id="wiki-feature-branch" />
 ## Feature branches
-Development work is done exclusively on individual 'feature' branches. Typically there is only one developer at a time working on any particular feature. Breaking development work into individual features contained within their own branches makes it very easy to make stable releases regularly.
+Development work is done exclusively on individual 'feature' branches. Typically there is only one developer at a time working on any particular feature. Breaking development work into individual features contained within their own branches makes it very easy to make stable releases regularly. 
+
+(see: ["Starting a new feature"])
 
 <span id="wiki-integration-branch" />
 ## The integration branch
@@ -14,6 +16,7 @@ _The integration branch is never deployed or merged into any other branches._
 
 A continuous integration service such as [Travis CI] can be hooked up to track the integration branch. Whenever code is pushed [Travis CI] will run the project's automated tests and send a report (via email, or chat notification). This gives the team early notification of unexpected breakage that occurred as a result of their changes.
 
+(see: ["Starting a new feature"])
 
 <span id="wiki-qa-branch" />
 ## A "running" QA branch
