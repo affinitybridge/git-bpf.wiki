@@ -44,7 +44,7 @@ With a stable QA branch, the developer can now merge their feature. Unresolved c
 After merging, QA testing (automated and/or manual) will determine whether feature is complete. If it fails, the next developer to recreate QA will ensure it's excluded from the branch.
 
 
-Start a new project
+<a name="start-new-project">Start a new project</a>
 -------------------
     $ git init
     (master)$ git add [<filepattern>…]
@@ -53,7 +53,7 @@ Start a new project
     (…)$ git push origin master
 
 
-Start a development cycle
+<a name="start-develop-cycle">Start a development cycle</a>
 ---------------------------------
     // Make sure your local repo has a snapshot of the latest remote state.
     (…)$ git fetch origin --tags
@@ -68,7 +68,7 @@ Start a development cycle
     (…)$ git checkout -b QA master
     (QA)$ git push origin QA --force
 
-Starting a new feature
+<a name="start-new-feature">Starting a new feature</a>
 ----------------------------------
     // Make sure your local repo has a snapshot of the latest remote state.
     (…)$ git fetch origin --tags
@@ -96,7 +96,7 @@ Starting a new feature
     … do more work and repeat steps until the feature is complete
 
 
-Prepare a release
+<a name="prepare-release">Prepare a release</a>
 -----------------
 
     // Make sure your local repo has a snapshot of the latest remote state.
@@ -124,7 +124,7 @@ Prepare a release
 
     // Checkout that tag on sites we need to deploy to.
 
-After we successfully deploy we need to prepare the new sprint's development cycle (See: ["Start a development cycle"][Start a development cycle]).
+After we successfully deploy we need to prepare the new sprint's development cycle (See: ["Start a development cycle"](#start-development-cycle).
 
 
 Unreleased features are rebased onto master or latest release
