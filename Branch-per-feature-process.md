@@ -56,6 +56,25 @@ With a stable QA branch, the developer can now merge their feature. Unresolved c
 After merging, QA testing (automated and/or manual) will determine whether feature is complete. If it fails, the next developer to recreate QA will ensure it's excluded from the branch.
 
 
+<span id="wiki-hotfixes" />
+## Hotfixes
+Ideally our code should be adequately tested and reviewed before deployment. In reality however, bugs slip through. If broken code gets deployed to production it needs to be fixed immediately by deploying a 'hotfix'. 
+
+For most scenarios a hotfix should change no more than 5 lines of code and have a low chance of conflicting or causing integration problems with any features in development. If this is the case, the changes can be made in a branch off of 'master' or the latest release (if your workflow allows it, the change could actually be made directly on 'master', it makes no difference). A new release containing the hotfix should then be tagged and deployed.
+
+_Note: Due to the minimal changes made by the hotfix, the feature branches, integration and QA branches shouldn't require rebasing. The hotfix is unlikely to conflict and they will be merged together with the creation of the next release._ 
+
+If your fix requires changes to more than five lines or if it spans multiple files then it's best to:
+
+  1. halt work on features
+  2. prepare your hotfix following the 'feature branch' workflow
+  3. create a release and deploy the hotfix
+  4. recreate the integration and QA branches of latest release
+  5. rebase all working feature branches onto the latest release and resolve conflicts
+
+Client frustration aside, due to this overhead hotfixes should be avoided as best as possible. If you find you are frequently performing these steps it is likely that you have problems with your QA/testing workflow that need to be addressed.
+
+
 # Implementation steps
 
 <span id="wiki-start-new-project" />
