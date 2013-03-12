@@ -8,7 +8,7 @@ Developers should frequently (every couple of commits) pull the latest version o
 
 _The integration branch is never deployed or merged into any other branches._
 
-A continuous integration service such as [Travis CI](https://travis-ci.org/) can be hooked up to track the integration branch. Whenever code is pushed Travis CI will run the project's automated tests and send a report (via email, or chat notification). This gives the team early notification of unexpected breakage that occurred as a result of their changes.
+A continuous integration service such as [Travis CI] can be hooked up to track the integration branch. Whenever code is pushed [Travis CI] will run the project's automated tests and send a report (via email, or chat notification). This gives the team early notification of unexpected breakage that occurred as a result of their changes.
 
 
 <span id="wiki-qa-branch" />
@@ -37,7 +37,7 @@ Purpose:
  - The new QA branch contains only completed features that have passed QA testing.
  - The features get merged in the order they were previously merged which ensures that any pre-recorded conflict resolutions are applied.
 
-**This process has been automated with the [Affinity Bridge BPF Git Scripts](https://github.com/affinitybridge/git-scripts.git)**
+**This process has been automated with the [Affinity Bridge BPF Git Scripts]**
 
 Example usage:
 
@@ -134,7 +134,7 @@ After merging, QA testing (automated and/or manual) will determine whether featu
 
     // Checkout that tag on sites we need to deploy to.
 
-After we successfully deploy we need to prepare the new sprint's development cycle (See: ["Start a development cycle"](#start-develop-cycle)).
+After we successfully deploy we need to prepare the new sprint's development cycle (See: ["Start a development cycle"]).
 
 
 <span id="wiki-rebase-unreleased-features" />
@@ -151,3 +151,11 @@ Each feature branch then needs to be rebased onto the latest release:
     … continue development
 
 [git-rerere]: http://git-scm.com/2010/03/08/rerere.html
+[Travis CI]: https://travis-ci.org/
+[Affinity Bridge BPF Git Scripts]: https://github.com/affinitybridge/git-scripts.git
+
+["The integration branch"]: #integration-branch
+["The integration branch"]: #integration-branch
+["The integration branch"]: #integration-branch
+["The integration branch"]: #integration-branch
+["Start a development cycle"]: #start-develop-cycle
