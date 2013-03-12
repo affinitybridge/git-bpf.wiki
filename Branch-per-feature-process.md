@@ -2,51 +2,59 @@ Start a new project
 -------------------
 
     $ git init
-    $ git add .
-    $ git commit -m 'First commit'
-    $ git push origin master
+    (master)$ git add [<filepattern>...]
+    (master)$ git commit -m 'First commit'
+    (master)$ git remote add origin <remote_url>
+    (master)$ git push origin master
 
 
-Start the first development cycle
+Start a development cycle
 ---------------------------------
-   
-    $ git checkout master
-    $ git tag -a sp-1 -m 'Start of sprint cycle 1'
-    $ git push --tags
-    // Create integration branch off off the sprint cycle branch
-    $ git checkout -b develop sp-1
-    $ git push origin develop
-    // Create QA branch off off the sprint cycle branch
-    $ git checkout -b QA sp-1
-    $ git push origin QA
+    // Make sure your local repo has a snapshot of the latest remote state.
+    (...)$ git fetch origin --tags
+    (...)$ git checkout master
+    (master)$ git pull origin master
+
+    // Create integration branch off of master or the last release tag (they should be the same).
+    (master)$ git checkout -b develop master
+    (develop)$ git push origin develop --force
+
+    // Create QA branch off of master or the last release tag (they should be the same).
+    (...)$ git checkout -b QA master
+    (QA)$ git push origin QA --force
 
 Starting a new feature
 ----------------------------------
-    // Grab the integration branch for the first time
-    $ git checkout -b develop origin/develop
-    // Grab the sprint cycle tags
-    $ git fetch --tags
-    // Create feature branch
-    $ git checkout -b f-1_short_desc sp-1
+    // Make sure your local repo has a snapshot of the latest remote state.
+    (...)$ git fetch origin --tags
+    // Create feature branch from master or last release (they should be the same).
+    (...)$ git checkout -b f-<ticket_num>_<short_description> origin/master
+
     … do some work
-    $ git add .
-    $ git commit -m 'Some stuff'
+
+    (F.B.)$ git add [<filepattern>...]
+    (...)$ git commit -m 'refs #<ticket_num> - <description>'
     // Push feature branch to origin
-    $ git push origin f-1_short_desc
+    (...)$ git push origin f-<ticket_num>_<short_description>
+
     // Integrate
-    $ git checkout develop
-    $ git merge f-1_short_desc
-    // If everything went smoothly
-    $ git push origin develop
-    $ git checkout f-1_short_desc
-    … do more work and continue till feature is done
+    (...)$ git checkout develop
+    (develop)$ git merge f-<ticket_num>_<short_description> [--no-edit]
+
+    … resolve any conflicts
+
+    // Push changes for continuous integration testing.
+    (...)$ git push origin develop
+    /// Back to work.
+    (...)$ git checkout f-<ticket_num>_<short_description>
+
+    … do more work and repeat steps until the feature is complete
     
 TravisCI always checks integration branch
 -----------------------------------------
-
 Any time there is a push to the integration branch, Travis will run it's tests and send report (via email, or chat notification). If the build breaks the team figures out what is wrong and fixes it.
 
-A "running" QA branch
+Theory: A "running" QA branch
 ---------------------
 During a sprint cycle a QA branch should exist. Its purpose is to collect all completed features that are flagged for inclusion in the next release.
 
@@ -54,6 +62,8 @@ At the beginning of a sprint, the QA branch should be created off the latest rel
 
     $ git checkout -b QA <latest release tag>
     $ git push origin QA [--force]
+
+_If you use ```--force```, git will replace the remote's version of the branch with your local version instead of merging it._
     
 The QA branch can exist in two states:
   - stable: Matches the latest release or the last feature merged passed QA.
@@ -61,8 +71,8 @@ The QA branch can exist in two states:
 
 Once a developer considers their feature to be complete it should be merged into the QA branch. Before this can happen a stable QA branch must first be created with the following steps:
   
-  1. Ensure local QA is up to date. ```$ git pull origin QA```
-  2. Rename existing QA branch to OLD_QA. ```$ git branch -m QA OLD_QA```
+  1. Ensure local QA is up to date. ```(QA)$ git reset --hard origin/QA```
+  2. Rename existing QA branch to OLD_QA. ```(QA)$ git branch -m QA OLD_QA```
   3. Create a new QA branch. ```$ git checkout -b QA <latest release tag>```
   4. Starting from the root of the OLD_QA branch, step through the merge history and merge each feature that has passed QA testing into the new QA branch.
   5. Delete OLD_QA ```$ git branch -D OLD_QA```
