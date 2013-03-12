@@ -1,6 +1,52 @@
+
+    
+TravisCI always checks integration branch
+-----------------------------------------
+Any time there is a push to the integration branch, Travis will run it's tests and send report (via email, or chat notification). If the build breaks the team figures out what is wrong and fixes it.
+
+
+Theory: A "running" QA branch
+---------------------
+During a sprint cycle a QA branch should exist. Its purpose is to collect all completed features that are flagged for inclusion in the next release.
+
+At the beginning of a sprint, the QA branch should be created off the latest release:
+
+    $ git checkout -b QA <latest release tag>
+    $ git push origin QA [--force]
+
+_If you use ```--force```, git will replace the remote's version of the branch with your local version instead of merging it._
+    
+The QA branch can exist in two states:
+  - stable: Matches the latest release or the last feature merged passed QA testing.
+  - broken: The last feature merged failed QA testing.
+
+Once a developer considers their feature to be complete it should be merged into the QA branch. Before this can happen a stable QA branch must first be created with the following steps:
+  
+  1. Ensure local QA is up to date.
+  2. Create a new branch from master or the latest release (they should be the same). ```$ git checkout -b QA <latest_release|master>```
+  3. From the latest release, walk the QA branch up to its HEAD. For each merge commit encountered, determine the feature branch that was merged and merge it into the new branch, excluding any feature branches that failed QA testing.
+  4. Delete the old QA branch and rename the new branch.
+
+Purpose:
+ - The new QA branch contains only completed features that have passed QA testing.
+ - The features get merged in the order they were previously merged which ensures that any pre-recorded conflict resolutions are applied.
+
+**This process has been automated with the [Affinity Bridge BPF Git Scripts](https://github.com/affinitybridge/git-scripts.git)_**
+
+Example usage:
+    (…)$ git recreate-branch QA [--exclude <f-<ticket_number>_<feature_which_failed_testing> …]
+
+With a stable QA branch, the developer can now merge their feature. Unresolved conflicts are less likely to occur due to frequent merges with the integration branch (develop) during the feature's development. Any that do occur need to be resolved by the developer.
+
+    (QA)$ git merge f-<ticket_num>_<short_description>
+    … resolve any conflicts
+    (QA)$ git push origin QA
+
+After merging, QA testing (automated and/or manual) will determine whether feature is complete. If it fails, the next developer to recreate QA will ensure it's excluded from the branch.
+
+
 Start a new project
 -------------------
-
     $ git init
     (master)$ git add [<filepattern>…]
     (…)$ git commit -m 'First commit'
@@ -49,49 +95,7 @@ Starting a new feature
     (…)$ git checkout f-<ticket_num>_<short_description>
 
     … do more work and repeat steps until the feature is complete
-    
-TravisCI always checks integration branch
------------------------------------------
-Any time there is a push to the integration branch, Travis will run it's tests and send report (via email, or chat notification). If the build breaks the team figures out what is wrong and fixes it.
 
-Theory: A "running" QA branch
----------------------
-During a sprint cycle a QA branch should exist. Its purpose is to collect all completed features that are flagged for inclusion in the next release.
-
-At the beginning of a sprint, the QA branch should be created off the latest release:
-
-    $ git checkout -b QA <latest release tag>
-    $ git push origin QA [--force]
-
-_If you use ```--force```, git will replace the remote's version of the branch with your local version instead of merging it._
-    
-The QA branch can exist in two states:
-  - stable: Matches the latest release or the last feature merged passed QA testing.
-  - broken: The last feature merged failed QA testing.
-
-Once a developer considers their feature to be complete it should be merged into the QA branch. Before this can happen a stable QA branch must first be created with the following steps:
-  
-  1. Ensure local QA is up to date.
-  2. Create a new branch from master or the latest release (they should be the same). ```$ git checkout -b QA <latest_release|master>```
-  3. From the latest release, walk the QA branch up to its HEAD. For each merge commit encountered, determine the feature branch that was merged and merge it into the new branch, excluding any feature branches that failed QA testing.
-  4. Delete the old QA branch and rename the new branch.
-
-Purpose:
- - The new QA branch contains only completed features that have passed QA testing.
- - The features get merged in the order they were previously merged which ensures that any pre-recorded conflict resolutions are applied.
-
-**This process has been automated with the [Affinity Bridge BPF Git Scripts](https://github.com/affinitybridge/git-scripts.git)_**
-
-Example usage:
-    (…)$ git recreate-branch QA [--exclude <f-<ticket_number>_<feature_which_failed_testing> …]
-
-With a stable QA branch, the developer can now merge their feature. Unresolved conflicts are less likely to occur due to frequent merges with the integration branch (develop) during the feature's development. Any that do occur need to be resolved by the developer.
-
-    (QA)$ git merge f-<ticket_num>_<short_description>
-    … resolve any conflicts
-    (QA)$ git push origin QA
-
-After merging, QA testing (automated and/or manual) will determine whether feature is complete. If it fails, the next developer to recreate QA will ensure it's excluded from the branch.
 
 Prepare a release
 -----------------
@@ -122,6 +126,7 @@ Prepare a release
     // Checkout that tag on sites we need to deploy to.
 
 After we successfully deploy we need to prepare the new sprint's development cycle (See: "Start a development cycle").
+
 
 Unreleased features are rebased onto master or latest release
 -------------------------------------------------------------
