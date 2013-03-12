@@ -44,7 +44,7 @@ With a stable QA branch, the developer can now merge their feature. Unresolved c
 After merging, QA testing (automated and/or manual) will determine whether feature is complete. If it fails, the next developer to recreate QA will ensure it's excluded from the branch.
 
 
-<a name="start-new-project">Start a new project</a>
+<a name="wiki-start-new-project">Start a new project</a>
 -------------------
     $ git init
     (master)$ git add [<filepattern>…]
@@ -53,7 +53,7 @@ After merging, QA testing (automated and/or manual) will determine whether featu
     (…)$ git push origin master
 
 
-<a name="start-develop-cycle">Start a development cycle</a>
+<a name="wiki-start-develop-cycle">Start a development cycle</a>
 ---------------------------------
     // Make sure your local repo has a snapshot of the latest remote state.
     (…)$ git fetch origin --tags
@@ -68,7 +68,7 @@ After merging, QA testing (automated and/or manual) will determine whether featu
     (…)$ git checkout -b QA master
     (QA)$ git push origin QA --force
 
-<a name="start-new-feature">Starting a new feature</a>
+<a name="wiki-start-new-feature">Starting a new feature</a>
 ----------------------------------
     // Make sure your local repo has a snapshot of the latest remote state.
     (…)$ git fetch origin --tags
@@ -96,7 +96,7 @@ After merging, QA testing (automated and/or manual) will determine whether featu
     … do more work and repeat steps until the feature is complete
 
 
-<a name="prepare-release">Prepare a release</a>
+<a name="wiki-prepare-release">Prepare a release</a>
 -----------------
 
     // Make sure your local repo has a snapshot of the latest remote state.
