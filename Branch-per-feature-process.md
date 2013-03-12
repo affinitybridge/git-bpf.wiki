@@ -155,7 +155,9 @@ Each feature branch then needs to be rebased onto the latest release:
 [Affinity Bridge BPF Git Scripts]: https://github.com/affinitybridge/git-scripts.git
 
 ["The integration branch"]: #integration-branch
-["The integration branch"]: #integration-branch
-["The integration branch"]: #integration-branch
-["The integration branch"]: #integration-branch
+["A "running" QA branch"]: #qa-branch
+["Start a new project"]: #start-new-project
 ["Start a development cycle"]: #start-develop-cycle
+["Starting a new feature"]: #start-new-feature
+["Prepare a release"]: #prepare-release
+["Rebase unreleased features"]: #rebase-unreleased-features
