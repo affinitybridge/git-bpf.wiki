@@ -35,6 +35,7 @@ Purpose:
 **This process has been automated with the [Affinity Bridge BPF Git Scripts](https://github.com/affinitybridge/git-scripts.git)**
 
 Example usage:
+
     (…)$ git recreate-branch QA [--exclude <f-<ticket_number>_<feature_which_failed_testing> …]
 
 With a stable QA branch, the developer can now merge their feature. Unresolved conflicts are less likely to occur due to frequent merges with the integration branch (develop) during the feature's development. Any that do occur need to be resolved by the developer.
