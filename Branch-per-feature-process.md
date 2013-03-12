@@ -68,9 +68,9 @@ If your fix requires changes to more than five lines or if it spans multiple fil
 
   1. halt work on features
   2. prepare your hotfix following the 'feature branch' workflow
-  3. create a release and deploy the hotfix
-  4. recreate the integration and QA branches of latest release
-  5. rebase all working feature branches onto the latest release and resolve conflicts
+  3. create a release and deploy the hotfix (see: ["Prepare a release"])
+  4. recreate the integration and QA branches of latest release (see: ["Start a development cycle"])
+  5. rebase all working feature branches onto the latest release and resolve conflicts (see: ["Rebase unreleased features"])
 
 Client frustration aside, due to this overhead hotfixes should be avoided as best as possible. If you find you are frequently performing these steps it is likely that you have problems with your QA/testing workflow that need to be addressed.
 
