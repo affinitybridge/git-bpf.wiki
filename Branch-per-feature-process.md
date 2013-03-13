@@ -95,7 +95,7 @@ Client frustration aside, the overhead in creating hotfixes means they should be
 Steps for the Release Manager:
 
     // Make sure your local repo has a snapshot of the latest remote state.
-    (…)$ git fetch origin --tags
+    (…)$ git fetch --all --tags
     (…)$ git checkout master
     (master)$ git pull origin master
 
@@ -114,7 +114,7 @@ Steps for the Release Manager:
 Steps for developers:
 
     // Make sure your local repo has a snapshot of the latest remote state.
-    (…)$ git fetch origin --tags
+    (…)$ git fetch --all --tags
     (…)$ git checkout develop
     (develop)$ git reset --hard origin/develop
     (develop)$ git checkout QA
@@ -124,7 +124,7 @@ Steps for developers:
 <span id="wiki-start-new-feature" />
 ## Starting a new feature
     // Make sure your local repo has a snapshot of the latest remote state.
-    (…)$ git fetch origin --tags
+    (…)$ git fetch --all --tags
     // Create feature branch from master or last release (they should be the same).
     (…)$ git checkout -b f-<ticket_num>_<short_description> origin/master
 
@@ -152,7 +152,7 @@ Steps for developers:
 <span id="wiki-prepare-release" />
 ## Prepare a release
     // Make sure your local repo has a snapshot of the latest remote state.
-    (…)$ git fetch origin --tags
+    (…)$ git fetch --all --tags
     (…)$ git checkout QA
     (QA)$ git pull origin QA
 
