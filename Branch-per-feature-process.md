@@ -91,10 +91,16 @@ Client frustration aside, due to this overhead hotfixes should be avoided as bes
 
 <span id="wiki-start-develop-cycle" />
 ## Start a development cycle
+
+Steps for the Release Manager:
+
     // Make sure your local repo has a snapshot of the latest remote state.
     (…)$ git fetch origin --tags
     (…)$ git checkout master
     (master)$ git pull origin master
+
+    // Delete local versions of integration and QA branches.
+    (master)$ git branch -d develop QA
 
     // Create integration branch off of master or the last release tag (they should be the same).
     (master)$ git checkout -b develop master
@@ -103,6 +109,16 @@ Client frustration aside, due to this overhead hotfixes should be avoided as bes
     // Create QA branch off of master or the last release tag (they should be the same).
     (…)$ git checkout -b QA master
     (QA)$ git push origin QA --force
+
+
+Steps for developers:
+
+    // Make sure your local repo has a snapshot of the latest remote state.
+    (…)$ git fetch origin --tags
+    (…)$ git checkout develop
+    (develop)$ git reset --hard origin/develop
+    (develop)$ git checkout QA
+    (QA)$ git reset --hard origin/QA
 
 
 <span id="wiki-start-new-feature" />
