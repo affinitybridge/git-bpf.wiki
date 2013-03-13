@@ -87,6 +87,7 @@ Client frustration aside, the overhead in creating hotfixes means they should be
     (…)$ git commit -m 'First commit'
     (…)$ git remote add origin <remote_url>
     (…)$ git push origin master
+    (…)$ git-bpf-init
 
 
 <span id="wiki-start-develop-cycle" />
