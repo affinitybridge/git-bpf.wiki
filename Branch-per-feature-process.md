@@ -75,7 +75,7 @@ If your fix requires changes to more than five lines or if it spans multiple fil
   4. recreate the integration and QA branches of latest release (see: ["Start a development cycle"])
   5. rebase all working feature branches onto the latest release and resolve conflicts (see: ["Rebase unreleased features"])
 
-Client frustration aside, due to this overhead hotfixes should be avoided as best as possible. If you find you are frequently performing these steps it is likely that you have problems with your QA/testing workflow that need to be addressed.
+Client frustration aside, the overhead in creating hotfixes means they should be avoided as best as possible. If you find you are frequently performing these steps it is likely that you have problems with your QA/testing workflow that need to be addressed.
 
 
 # Implementation steps
