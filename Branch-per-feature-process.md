@@ -50,9 +50,9 @@ Example usage:
 
     (…)$ git recreate-branch QA [[--exclude <f-<ticket_number>_<feature_which_failed_testing>]…]
 
-With a stable QA branch, the developer can now merge their feature. Unresolved conflicts are less likely to occur due to frequent merges with the integration branch (develop) during the feature's development. Any that do occur need to be resolved by the developer.
+With a stable QA branch, the developer can now merge their feature. Unresolved conflicts are less likely to occur due to frequent merges with the integration branch (develop) during the feature's development. Any that do occur need to be resolved by the developer. It is important to use the '--no-ff' flag when merging into QA to create an explicit reference to the merge in the repository history.
 
-    (QA)$ git merge f-<ticket_num>_<short_description>
+    (QA)$ git merge f-<ticket_num>_<short_description> --no-ff
     … resolve any conflicts
     (QA)$ git push origin QA
 
