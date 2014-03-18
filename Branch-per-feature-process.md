@@ -207,7 +207,7 @@ Each feature branch then needs to be rebased onto the latest release:
 [A pragmatic guide to the Branch Per Feature git branching strategy]: https://www.acquia.com/blog/pragmatic-guide-branch-feature-git-branching-strategy
 [git-rerere]: http://git-scm.com/2010/03/08/rerere.html
 [Travis CI]: https://travis-ci.org/
-[Affinity Bridge BPF Git Scripts]: https://github.com/affinitybridge/git-scripts.git
+[Affinity Bridge BPF Git Scripts]: https://github.com/affinitybridge/git-bpf
 
 ["Feature branches"]: #feature-branch
 ["The integration branch"]: #integration-branch
