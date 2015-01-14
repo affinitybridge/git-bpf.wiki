@@ -93,7 +93,7 @@ Client frustration aside, the overhead in creating hotfixes means they should be
 <span id="wiki-start-develop-cycle" />
 ## Start a development cycle
 
-Steps for the Release Manager:
+####Steps for the Release Manager:
 
     // Make sure your local repo has a snapshot of the latest remote state.
     (…)$ git fetch --all --tags
@@ -112,7 +112,7 @@ Steps for the Release Manager:
     (QA)$ git push origin QA --force
 
 
-Steps for developers:
+####Steps for developers:
 
     // Make sure your local repo has a snapshot of the latest remote state.
     (…)$ git fetch --all --tags
